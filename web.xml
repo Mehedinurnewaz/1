@@ -83,6 +83,11 @@
   <b:if cond='!data:view.isError'>
     <b:comment><!--[ Link Canonical ]--></b:comment>
     <link expr:href='data:blog.url.canonical' rel='canonical'/>
+      <!-- Canonicalize Mobile URLs -->
+<b:if cond='data:view.isHomepage or data:view.isSingleItem'>
+  <link expr:href='data:blog.url.canonical' rel='canonical'/>
+</b:if>
+    
 
     <b:comment><!--[ Link AMP ]--></b:comment>
     <b:if cond='data:amp.status and data:amp.type != 1 and !data:amp.active'>
@@ -8473,4 +8478,5 @@ window.lazySizesConfig=window.lazySizesConfig||{};window.lazySizesConfig.init=fa
 </b:with>
 </b:with>
 </b:with>
+
 </html>
